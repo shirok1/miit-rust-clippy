@@ -1,0 +1,79 @@
+# 2025-1115T-SJ 报批稿试用片段，已用 Rust 1.98.0 验证
+# 合并到 Cargo.toml，已有同名项时保留更严格级别。请勿替换整个文件。
+# 注释为相关条款号。deny 保留工具链的强检查，并提升三项明确要求。
+# disallowed_methods 需要另在 clippy.toml 中配置路径，默认没有禁用项。
+
+[lints.rust]
+non_snake_case = "warn"  # 6.2
+non_camel_case_types = "warn"  # 6.2
+non_upper_case_globals = "warn"  # 6.2
+missing_docs = "warn"  # 7.3
+unconditional_recursion = "warn"  # 9.2
+ambiguous_negative_literals = "warn"  # 9.3
+unused_must_use = "warn"  # 10.3, 12
+missing_abi = "deny"  # 10.4
+unused_unsafe = "warn"  # 15.1.1
+unsafe_op_in_unsafe_fn = "deny"  # 15.1.4
+invalid_reference_casting = "deny"  # 15.1.6
+improper_ctypes = "warn"  # 15.2.4, 15.2.5
+improper_ctypes_definitions = "warn"  # 15.2.4, 15.2.5
+static_mut_refs = "deny"  # 15.3.1
+dangling_pointers_from_locals = "warn"  # 15.4.2
+dangling_pointers_from_temporaries = "warn"  # 15.4.2
+
+[lints.clippy]
+wrong_self_convention = "warn"  # 6.4
+undocumented_unsafe_blocks = "warn"  # 7.2
+missing_safety_doc = "warn"  # 7.3
+missing_errors_doc = "warn"  # 7.3
+missing_panics_doc = "warn"  # 7.3
+declare_interior_mutable_const = "deny"  # 8.1.1
+borrow_interior_mutable_const = "warn"  # 8.1.1
+approx_constant = "deny"  # 8.1.2
+bool_comparison = "warn"  # 8.2
+bool_assert_comparison = "warn"  # 8.2
+cast_possible_truncation = "warn"  # 8.3.1
+cast_possible_wrap = "warn"  # 8.3.1
+cast_sign_loss = "warn"  # 8.3.1
+cast_precision_loss = "warn"  # 8.3.1
+default_numeric_fallback = "warn"  # 8.3.2
+arithmetic_side_effects = "warn"  # 8.3.3
+needless_range_loop = "warn"  # 8.4.1
+indexing_slicing = "warn"  # 8.4.2
+out_of_bounds_indexing = "deny"  # 8.4.2
+recursive_format_impl = "deny"  # 8.5
+redundant_allocation = "warn"  # 8.6
+arc_with_non_send_sync = "warn"  # 8.6
+rc_mutex = "warn"  # 8.6
+unnecessary_unwrap = "warn"  # 9.1
+while_immutable_condition = "deny"  # 9.2
+infinite_loop = "warn"  # 9.2
+precedence = "warn"  # 9.3
+precedence_bits = "warn"  # 9.3
+large_types_passed_by_value = "warn"  # 10.1
+needless_pass_by_value = "warn"  # 10.1
+must_use_candidate = "warn"  # 10.3
+derived_hash_with_manual_eq = "deny"  # 11.1
+derive_ord_xor_partial_ord = "deny"  # 11.1
+non_canonical_partial_ord_impl = "warn"  # 11.1
+trait_duplication_in_bounds = "warn"  # 11.5
+implied_bounds_in_impls = "warn"  # 11.5
+from_over_into = "warn"  # 11.6
+unwrap_used = "warn"  # 12
+expect_used = "warn"  # 12
+unused_result_ok = "warn"  # 12
+wildcard_imports = "warn"  # 13
+enum_glob_use = "warn"  # 13
+crate_in_macro_def = "warn"  # 14.6
+multiple_unsafe_ops_per_block = "warn"  # 15.1.2
+not_unsafe_ptr_arg_deref = "deny"  # 15.1.3
+mut_from_ref = "deny"  # 15.1.6
+macro_metavars_in_unsafe = "warn"  # 15.1.7
+repr_packed_without_abi = "warn"  # 15.2.5
+disallowed_methods = "warn"  # 15.2.6, 15.2.7, 15.3.3
+non_send_fields_in_send_ty = "warn"  # 15.3.2
+mutex_atomic = "warn"  # 15.3.4
+mutex_integer = "warn"  # 15.3.4
+uninit_assumed_init = "deny"  # 15.4.2
+uninit_vec = "deny"  # 15.4.2
+mem_forget = "warn"  # 15.4.3
